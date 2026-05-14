@@ -92,8 +92,15 @@ class Jinja2Templates:
         self.context_processors = context_processors or []
         if directory is not None:
             loader = jinja2.FileSystemLoader(directory)
-            self.env = jinja2.Environment(loader=loader, autoescape=jinja2.select_autoescape())
+            self.env = jinja2.Environment(
+                loader=loader, 
+                autoescape=jinja2.select_autoescape(['html', 'htm', 'xml']),
+                autoescape=True
+            )
         elif env is not None:  # pragma: no branch
+            # Ensure autoescape is enabled for custom environments too
+            if not env.autoescape:
+                env.autoescape = True
             self.env = env
 
         self._setup_env_defaults(self.env)
